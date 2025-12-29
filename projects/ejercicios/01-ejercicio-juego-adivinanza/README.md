@@ -1,61 +1,16 @@
-# 🎯 Ejercicio React - Juego de Adivinanza
+# React + Vite
 
-En este ejercicio vas a practicar **React**, **useState** y **eventos**, completando un pequeño juego interactivo.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
----
+Currently, two official plugins are available:
 
-## 🎮 Objetivo
-El jugador debe ingresar un número del 1 al 10.  
-La aplicación generará un número aleatorio.  
-Si ambos coinciden → ¡el jugador gana!  
-Si no → puede seguir intentando, ya que se genera un nuevo número automáticamente.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
----
+## React Compiler
 
-## 🧩 Tareas a completar
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-1. **Crear los estados necesarios con useState**:
-   - `numeroJugador`
-   - `numeroMaquina`
-   - `resultado`
-   - `esCorrecto`
+## Expanding the ESLint configuration
 
-2. **Implementar el manejo del input**:
-   - Escuchar el evento `onChange`
-   - Guardar el número ingresado en `numeroJugador`
-
-3. **Verificar si el número es correcto** al hacer clic en el botón:
-   - Comparar el número ingresado con el número generado.
-   - Mostrar un mensaje diferente si acierta o falla.
-   - Generar un nuevo número aleatorio con `Math.floor(Math.random() * maximo) + 1`
-
-4. **Mostrar el mensaje en pantalla**, aplicando una clase CSS diferente si el jugador acierta.
-
----
-
-## 🚀 Cómo ejecutar el proyecto
-
-1. Crear el proyecto con Vite:
-   ```bash
-   npm create vite@latest juego-adivinanza --template react
-   ```
-
-2. Reemplazar los archivos del directorio `src` con los de este ejercicio.
-
-3. Instalar dependencias y ejecutar:
-   ```bash
-   npm install
-   npm run dev
-   ```
-
----
-
-## 💡 Pistas
-
-- Recordá usar `Number(e.target.value)` para convertir el input a número.
-- Podés usar operadores ternarios para cambiar el estilo o mensaje dinámicamente.
-
----
-
-## 🏁 Extra (Opcional)
-Agregá un contador de intentos o un botón para reiniciar el juego.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

@@ -1,37 +1,73 @@
-# 🧩 Ejercicio: Gestor de Tareas con React + TypeScript
+# React + TypeScript + Vite
 
-## 🎯 Objetivo
-Completar las funcionalidades faltantes siguiendo los ejemplos del código ya implementado.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
----
+Currently, two official plugins are available:
 
-## 🧠 Conceptos que se practican
-- Estado local (`useState`)
-- Props y comunicación entre componentes
-- Manejo de listas (`map`, `filter`)
-- Funciones que modifican el estado desde componentes hijos
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
----
+## React Compiler
 
-## 🧩 Tareas a completar
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-1. **Agregar tareas nuevas**
-   - Completar la función `addTask` en `App.tsx`.
-   - Generar un `id` incremental.
-   - Agregar la nueva tarea al estado.
+## Expanding the ESLint configuration
 
-2. **Marcar tareas como completadas**
-   - Completar la función `toggleTask` en `App.tsx`.
-   - Cambiar el valor de `completed` de la tarea seleccionada.
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-3. **Ver ejemplos de referencia**
-   - Mirar `deleteTask`: usa `filter` para eliminar una tarea.
-   - Mirar `TaskCounter`: cómo se calculan valores a partir del estado.
-   - Mirar `TaskFilter`: cómo se usa un `select` para modificar estado.
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-4. **Crear los tipos para filtro y prioridad**
-  - Mirar `task.ts`: como se crea un tipo de datos.
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
----
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
 
-💡 Luego este mismo proyecto se usará para implementar **Zustand** y **TanStack Router**.
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
